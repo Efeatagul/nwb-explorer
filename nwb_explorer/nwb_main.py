@@ -40,6 +40,12 @@ class NWBGeppetto(): # pytest: no cover
         main.nwbfile = self.nwb_reader.nwbfile
 
 
+def _nwb2widget(*args, **kwargs):
+    from nwbwidgets import nwb2widget
+
+    return nwb2widget(*args, **kwargs)
+
+
 def main(nwbfilename): # pytest: no cover
     logging.info("Initialising NWB UI")
     geppetto = NWBGeppetto()
@@ -47,8 +53,7 @@ def main(nwbfilename): # pytest: no cover
 
     main = __import__('__main__')
 
-    from nwbwidgets import nwb2widget
-    main.nwb2widget = nwb2widget
-    main.show = lambda: nwb2widget(main.nwbfile)
+    main.nwb2widget = _nwb2widget
+    main.show = lambda: _nwb2widget(main.nwbfile)
 
     logging.info("NWB UI initialised")
